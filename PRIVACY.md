@@ -12,25 +12,23 @@ VPI writes only to `mods/configs/vpi-index/` in your game folder. Nothing from t
 
 | File | Contents |
 | --- | --- |
-| `config.json` | Your VPI settings, including whether you agreed to public statistics. |
+| `config.json` | Your VPI settings, including whether EU ratings are enabled. |
 | `history-<account ID>.json` | Summaries of your own last battles per vehicle (VPI, tier, three main metrics, time) for the "Trend" and "session" views. |
 | `update-check.json` | The latest VPI version seen on GitHub, its compatibility and the time of the check. |
 | `install-state.json`, `build.json`, `legal/` | Installation details (build type, versions, hash of a page VPI wrote), licence documents. |
 
 The installer works offline. "Remove VPI" deletes the VPI packages and installation files but keeps `config.json` and your history; delete the folder yourself to remove them.
 
-## 3. Ratings from the VPI service (only after you agree)
+## 3. Online EU ratings
 
-Ratings are **off** until you switch them on in VPI settings, page **Дані EU / EU data** (`public_data_consent`). Without that consent the public build sends no player data anywhere.
+In the public 1.2.1 release, online EU ratings are **enabled by default**. You can turn them off at any time in **VPI settings → EU data**. Turning them off stops new player-rating requests from the mod. This setting does not delete your local battle history.
 
-With consent, VPI sends HTTPS requests to the official VPI service `https://vpi-ratings.duckdns.org` only:
+When online EU ratings are enabled, VPI sends HTTPS requests to the official VPI service `https://vpi-ratings.duckdns.org` only:
 
 - `POST /v1/ratings` with up to 30 pairs of *public account ID and nickname* of players the game shows you: your own account in the hangar, players in your battle and on its loading screen, in the post-battle results and contacts visible in your friends list. Players hidden by the Anonymizer and bots are skipped.
 - `GET /v1/catalog` for the vehicle table (tier, class, role, hit points, view range).
 
-The service looks up these public statistics through the Wargaming Public API with its own application ID and returns ratings. It keeps at most 100 player records in memory at a time, each for 15 to 60 seconds, and keeps no copy on disk. It does not log requests, URLs, bodies, IDs, nicknames or IP addresses; for rate limiting it uses a keyed hash of the source address, held only in memory, never written to disk and forgotten about three minutes after the last request. The game keeps up to 100 received ratings in memory for 10 minutes. Switching consent off stops the requests and clears that memory at once.
-
-Wargaming has not yet confirmed this use in writing. Until it does, the service does not query Wargaming and returns no ratings, so it holds no player records.
+The service looks up these public statistics through the Wargaming Public API with its own application ID and returns ratings. It keeps at most 100 player records in memory at a time, each for 15 to 60 seconds, and keeps no copy on disk. It does not log requests, URLs, bodies, IDs, nicknames or IP addresses; for rate limiting it uses a keyed hash of the source address, held only in memory, never written to disk and forgotten about three minutes after the last request. The game keeps up to 100 received ratings in memory for 10 minutes.
 
 ## 4. Update check
 
@@ -42,7 +40,7 @@ VPI does not read or send your password, e-mail, payment data, chat, replays or 
 
 ## 6. Your choices
 
-Withdraw consent at any time on **Дані EU / EU data**; delete `mods/configs/vpi-index/` to erase local data. Your statutory rights are not limited by this notice.
+To stop online EU ratings, turn them off in **VPI settings → EU data**. To erase local data, delete `mods/configs/vpi-index/`. Your statutory rights are not limited by this notice.
 
 ---
 
@@ -60,25 +58,23 @@ VPI пише лише в `mods/configs/vpi-index/` у теці гри. Нічо�
 
 | Файл | Вміст |
 | --- | --- |
-| `config.json` | Ваші налаштування VPI, зокрема чи погодилися ви на публічну статистику. |
+| `config.json` | Ваші налаштування VPI, зокрема чи ввімкнено рейтинги EU. |
 | `history-<ID акаунта>.json` | Підсумки ваших останніх боїв на кожній машині (VPI, рівень, три головні показники, час) для «Тренду» й «сесії». |
 | `update-check.json` | Остання версія VPI на GitHub, її сумісність і час перевірки. |
 | `install-state.json`, `build.json`, `legal/` | Дані встановлення (тип збірки, версії, хеш сторінки, яку записав VPI), ліцензійні документи. |
 
 Інсталятор працює без мережі. «Видалити VPI» прибирає пакети й файли встановлення, але лишає `config.json` та історію; щоб видалити їх, видаліть теку самостійно.
 
-## 3. Рейтинги від сервісу VPI (лише після вашої згоди)
+## 3. Онлайн-рейтинги EU
 
-Рейтинги **вимкнені**, доки ви не ввімкнете їх у налаштуваннях VPI на сторінці **Дані EU** (`public_data_consent`). Без цієї згоди публічна збірка нікуди не надсилає даних гравців.
+У публічній версії 1.2.1 онлайн-рейтинги EU **ввімкнені за замовчуванням**. Їх можна вимкнути будь-коли в **Налаштування VPI → Дані EU**. Після вимкнення мод не надсилатиме нових запитів на отримання рейтингів гравців. Це налаштування не видаляє локальну історію боїв.
 
-Після згоди VPI надсилає HTTPS-запити лише до офіційного сервісу `https://vpi-ratings.duckdns.org`:
+Коли онлайн-рейтинги EU ввімкнено, VPI надсилає HTTPS-запити лише до офіційного сервісу `https://vpi-ratings.duckdns.org`:
 
 - `POST /v1/ratings` з не більш ніж 30 парами *публічний ID акаунта та нік* гравців, яких вам показує гра: ваш акаунт в ангарі, гравці вашого бою та його екрана завантаження, післябойових результатів і видимі контакти у списку друзів. Гравців, прихованих Anonymizer, і ботів пропущено.
 - `GET /v1/catalog` для таблиці техніки (рівень, клас, роль, міцність, огляд).
 
-Сервіс отримує цю публічну статистику через Wargaming Public API зі своїм ідентифікатором застосунку й повертає рейтинги. Він тримає в пам’яті не більше 100 записів гравців одночасно, кожен 15–60 секунд, і нічого не зберігає на диску. Він не журналює запити, URL, тіла, ID, ніки чи IP-адреси; для обмеження частоти використовує ключований хеш адреси джерела, який тримається лише в пам’яті, ніколи не пишеться на диск і забувається приблизно за три хвилини після останнього запиту. Гра тримає до 100 отриманих рейтингів у пам’яті 10 хвилин. Вимкнення згоди одразу зупиняє запити й очищає цю пам’ять.
-
-Wargaming ще не підтвердив таке використання письмово. До того сервіс не звертається до Wargaming і не повертає рейтингів, тож не тримає записів гравців.
+Сервіс отримує цю публічну статистику через Wargaming Public API зі своїм ідентифікатором застосунку й повертає рейтинги. Він тримає в пам’яті не більше 100 записів гравців одночасно, кожен 15–60 секунд, і нічого не зберігає на диску. Він не журналює запити, URL, тіла, ID, ніки чи IP-адреси; для обмеження частоти використовує ключований хеш адреси джерела, який тримається лише в пам’яті, ніколи не пишеться на диск і забувається приблизно за три хвилини після останнього запиту. Гра тримає до 100 отриманих рейтингів у пам’яті 10 хвилин.
 
 ## 4. Перевірка оновлень
 
@@ -90,4 +86,4 @@ VPI не читає й не надсилає пароль, пошту, плат�
 
 ## 6. Ваш вибір
 
-Згоду можна відкликати будь-коли на сторінці **Дані EU**; щоб стерти локальні дані, видаліть `mods/configs/vpi-index/`. Це повідомлення не обмежує ваших прав за законом.
+Щоб зупинити онлайн-рейтинги EU, вимкніть їх у **Налаштування VPI → Дані EU**. Щоб стерти локальні дані, видаліть `mods/configs/vpi-index/`. Це повідомлення не обмежує ваших прав за законом.
