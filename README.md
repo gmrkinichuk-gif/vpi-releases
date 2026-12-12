@@ -18,7 +18,7 @@
 | **Search in WoT settings** | VPI gives the standard game settings a new look and a **Find a setting** field. Open **Esc → Settings**, type part of a setting’s name, and choose a result to open the corresponding tab. The VPI widget’s own settings are still under its gear icon. |
 
 <details>
-<summary>Screenshots (8)</summary>
+<summary>Screenshots (11)</summary>
 
 | Hangar: account | Hangar: vehicle |
 | --- | --- |
@@ -29,6 +29,12 @@
 | [![Achievements: player rating](https://vpi.vpi-metronom.workers.dev/assets/rank6-achievements.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-achievements.jpg) | [![Contacts: rating column](https://vpi.vpi-metronom.workers.dev/assets/rank6-contacts.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-contacts.jpg) |
 | **Team results** | **VPI settings** |
 | [![Post-battle: team results](https://vpi.vpi-metronom.workers.dev/assets/results-allies.webp)](https://vpi.vpi-metronom.workers.dev/assets/results-allies.webp) | [![VPI settings](https://vpi.vpi-metronom.workers.dev/assets/rank6-settings.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-settings.jpg) |
+
+### Standard WoT settings with search
+
+| Game | Graphics | Markers |
+| --- | --- | --- |
+| [![WoT settings: Game](docs/images/settings-wot-game.jpg)](docs/images/settings-wot-game.jpg) | [![WoT settings: Graphics](docs/images/settings-wot-graphics.jpg)](docs/images/settings-wot-graphics.jpg) | [![WoT settings: Markers](docs/images/settings-wot-markers.jpg)](docs/images/settings-wot-markers.jpg) |
 
 [View the full website gallery](https://vpi.vpi-metronom.workers.dev/#examples).
 

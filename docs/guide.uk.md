@@ -24,6 +24,14 @@
 
 Рейтинг охоплює підтримувану техніку **VIII рівня й вище** у випадкових боях EU. Не всі танки й профілі мають достатньо даних. Риска не означає нуль. VPI враховує показники відповідно до ролі техніки; перемоги, знищення техніки й захист бази балів не додають.
 
+## Як виглядає пошук у налаштуваннях WoT
+
+Поле пошуку видно над параметрами вкладок «Гра», «Графіка» та «Маркер». Натисни на знімок, щоб відкрити його в повному розмірі.
+
+| Гра | Графіка | Маркер |
+| --- | --- | --- |
+| [![Налаштування WoT: Гра](images/settings-wot-game.jpg)](images/settings-wot-game.jpg) | [![Налаштування WoT: Графіка](images/settings-wot-graphics.jpg)](images/settings-wot-graphics.jpg) | [![Налаштування WoT: Маркер](images/settings-wot-markers.jpg)](images/settings-wot-markers.jpg) |
+
 ## Дані й приватність
 
 Джерело офіційної статистики гравців World of Tanks EU — [Wargaming Public API](https://developers.wargaming.net/). Рейтинг обчислює VPI. Що саме обробляє VPI та які у вас є варіанти, описано в [повідомленні про приватність VPI](../PRIVACY.md). Про обробку даних у сервісах Wargaming читай у [політиці конфіденційності Wargaming](https://legal.wargaming.net/en/user-documents/privacy/privacy-policy/view). [World of Tanks EU](https://worldoftanks.eu/) · [Підтримка Wargaming](https://www.wargaming.net/support/en/products/wot/).
