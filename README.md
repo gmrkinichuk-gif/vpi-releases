@@ -1,49 +1,59 @@
-# vpi-releases
+# Vehicle Performance Index (VPI)
 
-Official releases of Vehicle Performance Index (VPI) for World of Tanks EU.
+**A free World of Tanks EU mod for seeing how you perform in each tank.** VPI compares your results with an EU Random Battle benchmark for the same vehicle, taking its role into account. On the displayed scale, **1.000** is the vehicle benchmark. Account and vehicle ratings have separate six-rank scales.
 
-Download VPI only from the [Releases](https://github.com/gmrkinichuk-gif/vpi-releases/releases) page of this repository. Copies from other sites are not official.
+[Website and player lookup](https://vpi.vpi-metronom.workers.dev/) · [Українською](docs/guide.uk.md) · [Support the project](https://buymeacoffee.com/metronom) · [Report a bug](https://github.com/gmrkinichuk-gif/vpi-releases/issues)
 
-## What is published here
+> **Public download is not open yet.** The current screenshots show the test build. When a release is available, check the supported WoT EU client version and download instructions on the [Releases page](https://github.com/gmrkinichuk-gif/vpi-releases/releases).
 
-This repository holds public documents only. The source code, the private build, the server and any research data are kept elsewhere and are never published here.
+## Where you’ll see VPI
 
-Each release contains only the files of the public build, checked before publishing:
-
-| File | What it is |
+| Where | What it shows |
 | --- | --- |
-| `VPI-Setup-<version>-EU-Public.exe` | Windows installer |
-| `VPI-<version>-EU-Public.zip` | Manual installation into the game folder |
-| `vpi.index_<version>.wotmod`, `vpi-native-ui_<version>.wotmod` | The two game packages, also contained in the installer and the ZIP |
-| `SHA256SUMS.txt` | SHA-256 of every file of the release |
+| **Hangar** | The **Account** and **Vehicle** tabs show your ratings, ranks and progress to the next rank. **Trend** shows your own recorded battles. |
+| **Battle loading** | Ratings alongside the teams. A dash means there is no value to show yet. |
+| **In battle** | Ratings in the team panels, the roster you open with `Tab`, and the markers above vehicles. Hold `Alt` to see vehicle-specific VPI and counted battles where supported. In the team panels, the numbers take the place of the vehicle name while Alt is held. Release Alt to restore the normal view. |
+| **After battle** | VPI on team results. You can also see VPI in a player’s **Achievements** profile or in **Contacts**, where data and that display are available. |
+| **Settings** | Use the gear on the hangar widget to choose display surfaces, rank colours and transparency, and select **Digit slide** or **Count-up** for Alt transitions. You can turn battle animations off. The test build also previews a searchable, restyled standard game settings window; it is separate from the VPI gear menu. |
 
-Each release is built for one World of Tanks EU client version, named in its description. The SHA-256 of every published release is recorded in [`releases/`](releases/) and never changes: a changed file always gets a new version. To check a download on Windows, run `certutil -hashfile <file> SHA256` and compare the result with `SHA256SUMS.txt`.
+<details>
+<summary>Screenshots (8)</summary>
 
-## Privacy
-
-VPI has no accounts, analytics, advertising or telemetry. Ratings from the VPI service are off until you agree on the **EU data** settings page. What is processed and where: [`PRIVACY.md`](PRIVACY.md).
-
-## Licence
-
-© 2026 Vladyslav Kinichuk (metronom_). All rights reserved.
-
-VPI is free of charge, closed-source software, licensed under the **VPI Proprietary Freeware License 1.0**. The same terms apply to the source code, this repository and every release file.
-
-| File | Language |
+| Hangar: account | Hangar: vehicle |
 | --- | --- |
-| [`LICENSE`](LICENSE) | English, governing text |
-| [`LICENSE.uk.md`](LICENSE.uk.md) | Українська, переклад для зручності |
-| [`LICENSE.ru.md`](LICENSE.ru.md) | Русский, перевод для удобства |
+| [![Hangar: account rating](https://vpi.vpi-metronom.workers.dev/assets/rank6-account.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-account.jpg) | [![Hangar: selected vehicle](https://vpi.vpi-metronom.workers.dev/assets/rank6-vehicle.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-vehicle.jpg) |
+| **Team panels** | **Tab** |
+| [![Battle: team panels](https://vpi.vpi-metronom.workers.dev/assets/rank6-battle-panels.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-battle-panels.jpg) | [![Battle: Tab team list](https://vpi.vpi-metronom.workers.dev/assets/rank6-battle-tab.png)](https://vpi.vpi-metronom.workers.dev/assets/rank6-battle-tab.png) |
+| **Achievements** | **Contacts** |
+| [![Achievements: player rating](https://vpi.vpi-metronom.workers.dev/assets/rank6-achievements.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-achievements.jpg) | [![Contacts: rating column](https://vpi.vpi-metronom.workers.dev/assets/rank6-contacts.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-contacts.jpg) |
+| **Team results** | **VPI settings** |
+| [![Post-battle: team results](https://vpi.vpi-metronom.workers.dev/assets/results-allies.webp)](https://vpi.vpi-metronom.workers.dev/assets/results-allies.webp) | [![VPI settings](https://vpi.vpi-metronom.workers.dev/assets/rank6-settings.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-settings.jpg) |
 
-See also [`COPYRIGHT.md`](COPYRIGHT.md) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). [`LEGAL-SHA256.txt`](LEGAL-SHA256.txt) pins the SHA-256 of these documents, which are identical in every release file.
+[View the full website gallery](https://vpi.vpi-metronom.workers.dev/#examples).
 
-- Personal, non-commercial use is free.
-- Links, reviews, videos, streams, tutorials and demonstrations need no permission and may be monetised in line with Wargaming's rules. This does not cover selling or redistributing VPI itself.
-- Modpacks, mirrors, redistribution, modifications and separate or commercial licences need the author's written permission. Ask through the [Licensing & Permissions](https://github.com/gmrkinichuk-gif/vpi-releases/issues/new?template=licensing-permissions.yml) form.
-- Crosshairs API is an independent third-party mod. VPI does not ship its code, and the VPI licence does not cover it.
+</details>
 
-## Not affiliated with Wargaming
+## Quick start when the download opens
 
-VPI is an unofficial modification for World of Tanks made by a player. It is not affiliated with, endorsed, sponsored or supported by Wargaming.
+1. Close World of Tanks. On the [Releases page](https://github.com/gmrkinichuk-gif/vpi-releases/releases), match the supported EU client version and download that release’s Windows installer.
+2. Run Setup and select the World of Tanks EU folder. If Setup finds a supported XVM profile, choose **Use VPI** to give VPI priority on overlapping displays or **Keep XVM statistics** to keep XVM there. Leave other mod choices unchanged unless you intend to change them. If you also use the Crosshairs API mod, follow the compatibility notes for the release.
+3. Launch the game and open the VPI widget in the hangar. To use online EU ratings, review **EU data** in VPI settings and choose whether to enable them. The [privacy notice](PRIVACY.md) explains what is processed.
+4. Open **Account**, choose a tank to see **Vehicle**, and play a supported battle to add a point to **Trend**. Trend uses local history of your own battles; replays are not added to it.
+5. In battle, use **Tab** for the team table and hold **Alt** to see the vehicle-specific numbers. If you don’t see VPI, check **EU data**, the relevant display toggle, and your installer choice for XVM.
+
+## What the rating covers
+
+VPI focuses on EU Random Battles and ratings for supported tier VIII and higher vehicles. It uses performance measures suited to the tank’s role, such as damage or assistance. It does not award points for wins, destroyed vehicles or base defence. The account and vehicle scales share the same rating concept but use different rank thresholds. A dash or missing rating does not mean zero; some vehicles or player records do not have enough data. See the [rating guide and rank thresholds](https://vpi.vpi-metronom.workers.dev/#ranks).
+
+## Downloads, support and licence
+
+- Use the exact files and game version listed for a release. To check a downloaded installer on Windows, run `certutil -hashfile "<file>" SHA256` and compare it with the release’s `SHA256SUMS.txt`. Published manifests are recorded in [`releases/`](releases/README.md).
+- For a [bug report](https://github.com/gmrkinichuk-gif/vpi-releases/issues/new), include the VPI build, WoT EU version, what you expected, steps to reproduce, and any relevant mods. Remove player names, account IDs, tokens and other personal data from logs and screenshots before attaching them.
+- Supporting development and hosting is optional: [Buy Me a Coffee](https://buymeacoffee.com/metronom). VPI is free for personal, non-commercial use under its licence.
+- Thanks to [WoTInspector](https://wotinspector.com/) for aggregate vehicle data and [WotStat](https://wotstat.info/) for battle-level research and validation data. No raw research datasets are distributed here.
+
+This repository contains public documentation and release records, not the mod’s source code, private builds or server code. See [Licence](LICENSE), [Copyright](COPYRIGHT.md), [Third-party notices](THIRD_PARTY_NOTICES.md) and [Privacy](PRIVACY.md). Licence translations: [Українська](LICENSE.uk.md) · [Русский](LICENSE.ru.md). For redistribution or modpack permission, use the [Licensing & Permissions form](https://github.com/gmrkinichuk-gif/vpi-releases/issues/new?template=licensing-permissions.yml).
+
+VPI is an unofficial player-made modification. It is not affiliated with, endorsed, sponsored or supported by Wargaming.
 
 > This work includes trademarks and/or copyrighted works that are the exclusive property of Wargaming. All rights reserved by Wargaming. This work is unofficial and is not endorsed by Wargaming.
