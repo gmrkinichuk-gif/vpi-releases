@@ -14,7 +14,8 @@
 | **Battle loading** | Ratings alongside the teams. A dash means there is no value to show yet. |
 | **In battle** | Ratings in the team panels, the roster you open with `Tab`, and the markers above vehicles. Hold `Alt` to see vehicle-specific VPI and counted battles where supported. In the team panels, the numbers take the place of the vehicle name while Alt is held. Release Alt to restore the normal view. |
 | **After battle** | VPI on team results. You can also see VPI in a player’s **Achievements** profile or in **Contacts**, where data and that display are available. |
-| **Settings** | Use the gear on the hangar widget to choose display surfaces, rank colours and transparency, and select **Digit slide** or **Count-up** for Alt transitions. You can turn battle animations off. The test build also previews a searchable, restyled standard game settings window; it is separate from the VPI gear menu. |
+| **Settings** | Use the gear on the hangar widget to choose display surfaces, rank colours and transparency, and select **Digit slide** or **Count-up** for Alt transitions. You can turn battle animations off. |
+| **Search in WoT settings** | VPI gives the standard game settings a new look and a **Find a setting** field. Open **Esc → Settings**, type part of a setting’s name, and choose a result to open the corresponding tab. The VPI widget’s own settings are still under its gear icon. |
 
 <details>
 <summary>Screenshots (8)</summary>
