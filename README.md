@@ -45,6 +45,10 @@
 
 VPI focuses on EU Random Battles and ratings for supported tier VIII and higher vehicles. It uses performance measures suited to the tank’s role, such as damage or assistance. It does not award points for wins, destroyed vehicles or base defence. The account and vehicle scales share the same rating concept but use different rank thresholds. A dash or missing rating does not mean zero; some vehicles or player records do not have enough data. See the [rating guide and rank thresholds](https://vpi.vpi-metronom.workers.dev/#ranks).
 
+## Data sources and privacy
+
+Wargaming is the source of the official World of Tanks EU player statistics supplied through the [Wargaming Public API](https://developers.wargaming.net/). VPI calculates its own ratings. The [VPI Privacy Notice](PRIVACY.md) explains VPI’s processing and your options. For how Wargaming processes data in its own services, see the [Wargaming Privacy Policy](https://legal.wargaming.net/en/user-documents/privacy/privacy-policy/view). See also [World of Tanks EU](https://worldoftanks.eu/) and [Wargaming Player Support](https://www.wargaming.net/support/en/products/wot/).
+
 ## Downloads, support and licence
 
 - Use the exact files and game version listed for a release. To check a downloaded installer on Windows, run `certutil -hashfile "<file>" SHA256` and compare it with the release’s `SHA256SUMS.txt`. Published manifests are recorded in [`releases/`](releases/README.md).
