@@ -48,6 +48,10 @@ Online EU ratings are off until you explicitly allow access in Setup or under VP
 
 Open **Account**, choose a tank to see **Vehicle**, and play a supported battle to add a point to **Trend**. Trend uses local history of your own battles; replays are not added to it. In battle, use **Tab** for the team table and hold **Alt** to see vehicle-specific numbers.
 
+### Bloody Tab patch and the compatibility notice
+
+If VPI Helper says it is waiting for a compatible build even though your WoT version matches this release, check for `tv.bloody.tabviewpatch_0.0.1.wotmod`. This Bloody component and VPI replace the same Tab files. Close WoT, run the same VPI Setup again, select **Use VPI** for this one conflict, and confirm the component can be disabled. Setup keeps a backup; you do not need to uninstall Bloody or delete your VPI data. If Bloody reinstalls this patch during an update, leave that component out of Bloody’s setup if it offers the option, or repeat the VPI Setup step.
+
 ## What the rating covers
 
 VPI focuses on EU Random Battles and ratings for supported tier VIII and higher vehicles. It uses performance measures suited to the tank’s role, such as damage or assistance. It does not award points for wins, destroyed vehicles or base defence. The account and vehicle scales share the same rating concept but use different rank thresholds. A dash or missing rating does not mean zero; some vehicles or player records do not have enough data. See the [rating guide and rank thresholds](https://vpi.vpi-metronom.workers.dev/#ranks).
