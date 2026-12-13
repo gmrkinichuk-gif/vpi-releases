@@ -4,17 +4,17 @@
 
 [Website and player lookup](https://vpi.vpi-metronom.workers.dev/) · [Українською](docs/guide.uk.md) · [Support the project](https://buymeacoffee.com/metronom) · [Report a bug](https://github.com/gmrkinichuk-gif/vpi-releases/issues)
 
-> **Public download is not open yet.** The current screenshots show the test build. When a release is available, check the supported WoT EU client version and download instructions on the [Releases page](https://github.com/gmrkinichuk-gif/vpi-releases/releases).
+> **VPI 1.2.1 is under WGMods review.** It targets World of Tanks EU 2.4.2.1 (build #1011). Public downloads are not open yet; the [Releases page](https://github.com/gmrkinichuk-gif/vpi-releases/releases) will list the supported version and files when available.
 
 ## Where you’ll see VPI
 
 | Where | What it shows |
 | --- | --- |
-| **Hangar** | The **Account** and **Vehicle** tabs show your ratings, ranks and progress to the next rank. **Trend** shows your own recorded battles. |
+| **Hangar** | The **Account** and **Vehicle** tabs show your ratings, ranks and progress to the next rank. **Trend** shows your own recorded battles. The hangar notification centre displays VPI status and a link to the project website. |
 | **Battle loading** | Ratings alongside the teams. A dash means there is no value to show yet. |
 | **In battle** | Ratings in the team panels, the roster you open with `Tab`, and the markers above vehicles. Hold `Alt` to see vehicle-specific VPI and counted battles where supported. In the team panels, the numbers take the place of the vehicle name while Alt is held. Release Alt to restore the normal view. |
 | **After battle** | VPI on team results. You can also see VPI in a player’s **Achievements** profile or in **Contacts**, where data and that display are available. |
-| **Settings** | Use the gear on the hangar widget to choose display surfaces, rank colours and transparency, and select **Digit slide** or **Count-up** for Alt transitions. You can turn battle animations off. |
+| **Settings** | Use the gear on the hangar widget to choose display surfaces, rank colours and transparency, and select **Digit slide** or **Count-up** for Alt transitions. You can turn battle animations off. The project website link is at the bottom of each VPI settings tab. |
 | **Search in WoT settings** | VPI gives the standard game settings a new look and a **Find a setting** field. Open **Esc → Settings**, type part of a setting’s name, and choose a result to open the corresponding tab. The VPI widget’s own settings are still under its gear icon. |
 
 <details>
@@ -47,7 +47,6 @@ Choose one method. Use [Setup](docs/install-automatic.md) for automatic updates 
 Online EU ratings are off until you explicitly allow access in Setup or under VPI settings → EU data. Before installing, read the [privacy notice](PRIVACY.md) and [EU data and API access notice](docs/eu-data-consent.md). Downloading the archive does not give consent to data access.
 
 Open **Account**, choose a tank to see **Vehicle**, and play a supported battle to add a point to **Trend**. Trend uses local history of your own battles; replays are not added to it. In battle, use **Tab** for the team table and hold **Alt** to see vehicle-specific numbers.
-
 
 ## What the rating covers
 
