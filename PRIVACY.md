@@ -1,93 +1,45 @@
-# VPI Privacy Notice
+# VPI Public 1.2.1 / stable • privacy notice, 12 December 2026
 
-Applies to the public VPI release (`VPI-Setup-<version>-EU-Public.exe`, `VPI-<version>-EU-Public.zip` and the two `.wotmod` files in them) published at <https://github.com/gmrkinichuk-gif/vpi-releases/releases>. The English text governs; a Ukrainian translation follows. Last reviewed: 28 November 2026.
+This notice covers the Public Windows installer with the stable update channel.
 
-## 1. Who is responsible
+**EU data.** On clean Setup, online ratings are enabled by default. Switch them off at **VPI settings → EU data** to stop new rating requests and clear the client ratings cache. In-flight requests can complete. Your saved Off remains in place on reinstall and update. This switch does not remove local Trend history or control software updates.
 
-VPI is made by Vladyslav Kinichuk (metronom_). Questions and requests: [GitHub Issues of vpi-releases](https://github.com/gmrkinichuk-gif/vpi-releases/issues). VPI has no account system, no analytics, no advertising and no telemetry.
+When running in WoT with ratings enabled, Public Core uses HTTPS at `https://vpi-ratings.duckdns.org`: GET /v1/catalog retrieves the vehicle catalogue; POST /v1/ratings supplies up to 30 visible player nicknames and available account IDs per request, including your own and players shown during loading, battle, results and contacts. Hidden identities are skipped until revealed by the game. The VPI service retrieves public Wargaming statistics using its own application ID and calculates ratings. Connection metadata such as IP addresses is visible to the network services involved. The ratings service is designed for short-lived in-memory processing, not a permanent player database. The mod caches ratings locally in memory and keeps recent results temporarily.
 
-## 2. Data that stays on your computer
+**Optional supporter badge.** Contributions are voluntary and a nickname is not required. If you request recognition, tell the operator your exact WoT EU nickname privately so they can verify the account. You can choose a badge in your own VPI hangar widget only, or explicitly opt in to sharing it with other players using VPI on supported screens, including eligible combat and profile displays. The operator keeps a pseudonymous HMAC token derived from the verified EU account ID, scoped to your choice, until you revoke it. An existing own-widget grant never opts you into public sharing. VPI does not import the donation message, amount, payer email or payment reference. The existing public ratings API can disclose the badge flag for a verified ID and matching nickname in supported queries; the status is not private, even if your donation message is. There is no public donor list and no special lookup that identifies hidden players. Request removal privately through the contact below. The operator removes the token and the badge disappears after the next fresh lookup. Switching EU data off hides the badge without revoking the grant. It never affects ratings or access to features.
 
-VPI writes only to `mods/configs/vpi-index/` in your game folder. Nothing from this folder is sent anywhere.
+**Tester and developer badges.** The VPI project can award a badge to a confirmed tester or developer. This is unrelated to donations or payments. The operator keeps a pseudonymous grant for a specific role and visibility setting. Existing ratings requests can return a role flag only for an exact match of a known WoT EU account ID and nickname. With sharing enabled, other VPI users can see the badge on supported screens. The flag is not secret: a caller who knows the matching pair can check it through the public ratings API. The role affects only the badge and its label, never ratings, statistics or feature access. To revoke the badge, contact the operator privately. Removal takes effect on the next fresh lookup. Switching EU data off hides badges without revoking them.
 
-| File | Contents |
-| --- | --- |
-| `config.json` | Your VPI settings, including whether you agreed to public statistics. |
-| `history-<account ID>.json` | Summaries of your own last battles per vehicle (VPI, tier, three main metrics, time) for the "Trend" and "session" views. |
-| `update-check.json` | The latest VPI version seen on GitHub, its compatibility and the time of the check. |
-| `install-state.json`, `build.json`, `legal/` | Installation details (build type, versions, hash of a page VPI wrote), licence documents. |
+**Local storage.** In the game folder, `mods/configs/vpi-index/` contains installation details, legal documents and the initial settings. The calibrated Core reads `mods/configs/vpi-alpha05-rc/` first and writes settings, per-account battle summaries used for Trend, calibration backups and update-check state there. Game logs and optional diagnostics may contain technical information. The mod does not upload those files. Removing packages does not erase your history.
 
-The installer works offline. "Remove VPI" deletes the VPI packages and installation files but keeps `config.json` and your history; delete the folder yourself to remove them.
+**Updates.** Setup installs the compatible Core and Bootstrap plus SupportHost, Helper and Updater. Auto-update is on by default for a fresh profile. Turning it off in Setup or Helper settings prevents automatic installation, not release checks. Starting Helper at Windows sign-in is a separate optional scheduled task. Helper checks the game version and running/patch state and starts Updater. Updater requests a signed manifest via HTTPS at https://vpi-ratings.duckdns.org/v1/vpi-updates/stable/manifest.signed.json and downloads verified update packages by hash. Requests disclose paths, the update user agent and possibly a cache validator, not game identities, ratings or player history. Your Windows profile settings, chosen game path, status, installer logs, signed receipts, backups and cached packages live under %LOCALAPPDATA%/VPI/UpdateSystem/; mods/configs/vpi-update/ holds local status and commands.
 
-## 3. Ratings from the VPI service (only after you agree)
+Separately, when no local update status is available, the hangar can check GitHub for the latest release at `https://api.github.com/repos/gmrkinichuk-gif/vpi-releases/releases/latest`. Disable update notifications in VPI settings to disable this fallback. GitHub sees normal connection information, including IP address and user agent. The fallback itself does not install software.
 
-Ratings are **off** until you switch them on in VPI settings, page **Дані EU / EU data** (`public_data_consent`). Without that consent the public build sends no player data anywhere.
+**Website.** The status entry uses existing results and makes no additional requests. Only clicking the link in settings or the notification opens https://vpi.vpi-metronom.workers.dev in the external browser. VPI appends no identifiers or tracking parameters. The site receives normal browser connection information.
 
-With consent, VPI sends HTTPS requests to the official VPI service `https://vpi-ratings.duckdns.org` only:
-
-- `POST /v1/ratings` with up to 30 pairs of *public account ID and nickname* of players the game shows you: your own account in the hangar, players in your battle and on its loading screen, in the post-battle results and contacts visible in your friends list. Players hidden by the Anonymizer and bots are skipped.
-- `GET /v1/catalog` for the vehicle table (tier, class, role, hit points, view range).
-
-The service looks up these public statistics through the Wargaming Public API with its own application ID and returns ratings. It keeps at most 100 player records in memory at a time, each for 15 to 60 seconds, and keeps no copy on disk. It does not log requests, URLs, bodies, IDs, nicknames or IP addresses; for rate limiting it uses a keyed hash of the source address, held only in memory, never written to disk and forgotten about three minutes after the last request. The game keeps up to 100 received ratings in memory for 10 minutes. Switching consent off stops the requests and clears that memory at once.
-
-Wargaming has not yet confirmed this use in writing. Until it does, the service does not query Wargaming and returns no ratings, so it holds no player records.
-
-## 4. Update check
-
-Only in the hangar, at most once every 6 hours after a successful check (a failed check is retried after an hour), VPI asks the public GitHub API (`https://api.github.com/repos/gmrkinichuk-gif/vpi-releases/releases/latest`) which VPI release is the latest. The request carries no token and no personal data apart from what any web request reveals to GitHub (your IP address and the header `User-Agent: VPI-mod/<version>`); see [GitHub's Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). VPI downloads and installs nothing. Turn it off with "Notify about updates" in VPI settings. Clicking the update line opens the releases page in your browser.
-
-## 5. What VPI never does
-
-VPI does not read or send your password, e-mail, payment data, chat, replays or files outside its folder. It does not sell or share data. The public build contains no Wargaming application ID, no access token and no code that calls the Wargaming API directly.
-
-## 6. Your choices
-
-Withdraw consent at any time on **Дані EU / EU data**; delete `mods/configs/vpi-index/` to erase local data. Your statutory rights are not limited by this notice.
+**Removal and contact.** Close the game and use Remove in the same installer. Settings and local history are retained. For questions or private requests, ask the project author Vladyslav Kinichuk (metronom_) for a private channel via [VPI Issues](https://github.com/gmrkinichuk-gif/vpi-releases/issues). Do not post IDs or logs publicly. This notice does not limit statutory rights.
 
 ---
 
-# Повідомлення про приватність VPI
+# VPI Public 1.2.1 / stable • повідомлення про приватність, 12 грудня 2026
 
-Стосується публічного релізу VPI (`VPI-Setup-<версія>-EU-Public.exe`, `VPI-<версія>-EU-Public.zip` і двох `.wotmod` у них), опублікованого на <https://github.com/gmrkinichuk-gif/vpi-releases/releases>. Чинним є англійський текст, нижче переклад. Перевірено 28 листопада 2026 року.
+Це повідомлення стосується інсталятора Public для Windows із каналом оновлення stable.
 
-## 1. Хто відповідає
+**Дані EU.** Під час чистої установки онлайн-рейтинги ввімкнено. Щоб зупинити нові запити рейтингів і очистити їх кеш у моді, виберіть **Налаштування VPI → Дані EU → Вимк.** Розпочаті запити можуть завершитися. Збережене «Вимк.» не змінюється під час перевстановлення й оновлення. Цей перемикач не стирає локальну історію «Тренду» й не керує оновленнями ПЗ.
 
-VPI створює Vladyslav Kinichuk (metronom_). Питання й запити: [GitHub Issues репозиторію vpi-releases](https://github.com/gmrkinichuk-gif/vpi-releases/issues). У VPI немає облікових записів, аналітики, реклами й телеметрії.
+Під час роботи в грі з увімкненими рейтингами Public Core звертається через HTTPS до `https://vpi-ratings.duckdns.org`: GET /v1/catalog отримує каталог техніки, а POST /v1/ratings передає до 30 видимих ніків і доступних ID акаунтів за один запит. Це ваш акаунт і гравці, яких видно під час завантаження, у бою, результатах та контактах. Приховані дані пропускаються, доки їх не відкриє гра. Сервіс VPI отримує публічну статистику Wargaming з власним ідентифікатором застосунку й обчислює рейтинги. Мережеві служби бачать технічні відомості з’єднання, зокрема IP-адресу. Сервіс призначено для короткочасного оброблення в пам’яті, а не для постійної бази гравців. Мод тимчасово кешує рейтинги й недавні результати.
 
-## 2. Дані, які лишаються на вашому комп’ютері
+**Добровільна відзнака «Підтримка VPI».** Підтримати проєкт можна без ніку. Якщо бажаєте отримати відзнаку, приватно повідомте оператору точний нік WoT EU для перевірки акаунта. Можна обрати значок лише у власному віджеті ангара або окремо погодитися показувати його іншим користувачам VPI на сумісних екранах, зокрема в бою та профілях. До відкликання оператор зберігає псевдонімізований HMAC-токен за підтвердженим EU ID окремо для вибраного обсягу. Попередня згода на значок у власному віджеті не поширює його іншим. VPI не імпортує повідомлення до внеску, суму, платіжну електронну адресу чи номер платежу. Наявний публічний API рейтингу може видати ознаку значка за точною підтвердженою парою ID та ніку. Статус не є приватним, навіть якщо приватне повідомлення до внеску. Публічного списку донаторів і окремого пошуку, що розкривав би прихованих гравців, немає. Щоб відкликати відзнаку, зверніться приватно за контактом нижче. Оператор вилучить токен, і відзнака зникне під час наступного свіжого запиту. Вимкнення даних EU приховує її, але не відкликає. Відзнака не впливає на рейтинг чи доступ до функцій.
 
-VPI пише лише в `mods/configs/vpi-index/` у теці гри. Нічого з цієї теки нікуди не надсилається.
+**Відзнаки «Тестер VPI» та «Розробник VPI».** Проєкт може відзначити підтвердженого тестера чи розробника. Це не пов’язано з донатами або оплатою. Оператор зберігає псевдонімізований запис про роль і видимість відзнаки. Звичайний запит рейтингу може повернути ознаку ролі лише за точного збігу відомого ID акаунта WoT EU та ніка. Якщо ввімкнено спільний показ, відзнаку бачать й інші користувачі VPI на сумісних екранах. Ознака не є таємною: той, хто знає цю пару, може перевірити її через публічний API рейтингу. Роль змінює лише значок і підпис, не впливає на рейтинг, статистику чи доступ до функцій. Щоб відкликати відзнаку, зверніться приватно до оператора. Вона зникне після наступного запиту свіжих даних. Вимкнення даних EU приховує відзнаки, але не відкликає їх.
 
-| Файл | Вміст |
-| --- | --- |
-| `config.json` | Ваші налаштування VPI, зокрема чи погодилися ви на публічну статистику. |
-| `history-<ID акаунта>.json` | Підсумки ваших останніх боїв на кожній машині (VPI, рівень, три головні показники, час) для «Тренду» й «сесії». |
-| `update-check.json` | Остання версія VPI на GitHub, її сумісність і час перевірки. |
-| `install-state.json`, `build.json`, `legal/` | Дані встановлення (тип збірки, версії, хеш сторінки, яку записав VPI), ліцензійні документи. |
+**Локальні дані.** Тека гри `mods/configs/vpi-index/` містить відомості про встановлення, документи й початкові налаштування. Core з калібрацією спершу читає `mods/configs/vpi-alpha05-rc/` та зберігає там налаштування, історію боїв для «Тренду» за акаунтами, резервні копії перед перерахунком і стан перевірки оновлень. Технічні дані можуть потрапляти до журналів гри й додаткової діагностики. Мод не надсилає ці файли на сервер. Видалення пакетів не стирає історію.
 
-Інсталятор працює без мережі. «Видалити VPI» прибирає пакети й файли встановлення, але лишає `config.json` та історію; щоб видалити їх, видаліть теку самостійно.
+**Оновлення.** Setup встановлює сумісні Core та Bootstrap, а також SupportHost, Helper та Updater. Для нового профілю автооновлення ввімкнене. Вимкнення в Setup чи Helper зупиняє автоматичне встановлення, але не перевірку версій. Запуск Helper під час входу в Windows можна ввімкнути окремо через завдання планувальника. Helper перевіряє версію гри, чи гра запущена і чи триває оновлення, та запускає Updater. Updater отримує підписаний маніфест через HTTPS за адресою https://vpi-ratings.duckdns.org/v1/vpi-updates/stable/manifest.signed.json та перевіряє контрольні суми завантажених пакунків. Запити містять шлях, ідентифікатор програми оновлення та іноді ознаку кешу, але не ідентифікатори гравців, рейтинги чи історію боїв. У %LOCALAPPDATA%/VPI/UpdateSystem/ зберігаються налаштування профілю, вибраний шлях, статус, журнали встановлення, підписані відомості, резервні копії та кеш пакетів. У mods/configs/vpi-update/ містяться статус і локальні команди.
 
-## 3. Рейтинги від сервісу VPI (лише після вашої згоди)
+Якщо статус локального оновлення недоступний, мод в ангарі окремо може перевіряти останню версію через `https://api.github.com/repos/gmrkinichuk-gif/vpi-releases/releases/latest`. Щоб вимкнути цю перевірку, вимкніть сповіщення про оновлення в VPI. GitHub бачить звичайні дані з’єднання, зокрема IP-адресу та заголовок User-Agent. Ця перевірка сама нічого не встановлює.
 
-Рейтинги **вимкнені**, доки ви не ввімкнете їх у налаштуваннях VPI на сторінці **Дані EU** (`public_data_consent`). Без цієї згоди публічна збірка нікуди не надсилає даних гравців.
+Якщо натиснути посилання у налаштуваннях чи сповіщенні, відкриється https://vpi.vpi-metronom.workers.dev у зовнішньому браузері. VPI не додає ідентифікаторів чи міток відстеження. Сайт бачить звичайні дані підключення браузера. Показ статусу не створює додаткових запитів.
 
-Після згоди VPI надсилає HTTPS-запити лише до офіційного сервісу `https://vpi-ratings.duckdns.org`:
-
-- `POST /v1/ratings` з не більш ніж 30 парами *публічний ID акаунта та нік* гравців, яких вам показує гра: ваш акаунт в ангарі, гравці вашого бою та його екрана завантаження, післябойових результатів і видимі контакти у списку друзів. Гравців, прихованих Anonymizer, і ботів пропущено.
-- `GET /v1/catalog` для таблиці техніки (рівень, клас, роль, міцність, огляд).
-
-Сервіс отримує цю публічну статистику через Wargaming Public API зі своїм ідентифікатором застосунку й повертає рейтинги. Він тримає в пам’яті не більше 100 записів гравців одночасно, кожен 15–60 секунд, і нічого не зберігає на диску. Він не журналює запити, URL, тіла, ID, ніки чи IP-адреси; для обмеження частоти використовує ключований хеш адреси джерела, який тримається лише в пам’яті, ніколи не пишеться на диск і забувається приблизно за три хвилини після останнього запиту. Гра тримає до 100 отриманих рейтингів у пам’яті 10 хвилин. Вимкнення згоди одразу зупиняє запити й очищає цю пам’ять.
-
-Wargaming ще не підтвердив таке використання письмово. До того сервіс не звертається до Wargaming і не повертає рейтингів, тож не тримає записів гравців.
-
-## 4. Перевірка оновлень
-
-Лише в ангарі, не частіше ніж раз на 6 годин після вдалої перевірки (невдалу VPI повторює через годину), VPI запитує публічний API GitHub (`https://api.github.com/repos/gmrkinichuk-gif/vpi-releases/releases/latest`), який реліз VPI останній. Запит не містить токена й персональних даних, крім того, що бачить GitHub у будь-якому вебзапиті (ваша IP-адреса й заголовок `User-Agent: VPI-mod/<версія>`); див. [Privacy Statement GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). VPI нічого не завантажує й не встановлює. Вимкнути: «Повідомляти про оновлення» в налаштуваннях VPI. Клік по рядку оновлення відкриває сторінку релізів у браузері.
-
-## 5. Чого VPI ніколи не робить
-
-VPI не читає й не надсилає пароль, пошту, платіжні дані, чат, реплеї чи файли поза своєю текою. Не продає й не передає дані. Публічна збірка не містить ідентифікатора застосунку Wargaming, токенів доступу й коду, що звертається до Wargaming API напряму.
-
-## 6. Ваш вибір
-
-Згоду можна відкликати будь-коли на сторінці **Дані EU**; щоб стерти локальні дані, видаліть `mods/configs/vpi-index/`. Це повідомлення не обмежує ваших прав за законом.
+**Видалення і контакт.** Закрийте гру та натисніть «Видалити» в цьому ж інсталяторі. Налаштування й локальна історія збережуться. Для приватного звернення попросіть автора Vladyslav Kinichuk (metronom_) про приватний канал через [VPI Issues](https://github.com/gmrkinichuk-gif/vpi-releases/issues). Не публікуйте ID чи журнали. Це повідомлення не обмежує ваших законних прав.

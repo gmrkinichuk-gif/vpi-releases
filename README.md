@@ -40,13 +40,14 @@
 
 </details>
 
-## Quick start when the download opens
+## Installation when the download opens
 
-1. Close World of Tanks. On the [Releases page](https://github.com/gmrkinichuk-gif/vpi-releases/releases), match the supported EU client version and download that release’s Windows installer.
-2. Run Setup and select the World of Tanks EU folder. If Setup finds a supported XVM profile, choose **Use VPI** to give VPI priority on overlapping displays or **Keep XVM statistics** to keep XVM there. Leave other mod choices unchanged unless you intend to change them. If you also use the Crosshairs API mod, follow the compatibility notes for the release.
-3. Launch the game and open the VPI widget in the hangar. To use online EU ratings, review **EU data** in VPI settings and choose whether to enable them. The [privacy notice](PRIVACY.md) explains what is processed.
-4. Open **Account**, choose a tank to see **Vehicle**, and play a supported battle to add a point to **Trend**. Trend uses local history of your own battles; replays are not added to it.
-5. In battle, use **Tab** for the team table and hold **Alt** to see the vehicle-specific numbers. If you don’t see VPI, check **EU data**, the relevant display toggle, and your installer choice for XVM.
+Choose one method. Use [Setup](docs/install-automatic.md) for automatic updates and support for common XVM and Crosshairs configurations. Use [manual installation](docs/install-manual.md) for the stock WoT interface without the updater. Check the WoT EU build in the guide before installing.
+
+Online EU ratings are on by default for a fresh Setup profile and off for a fresh manual profile. Before installing, read the [privacy notice](PRIVACY.md) and [EU data and API access notice](docs/eu-data-consent.md). Downloading the archive does not give consent to data access.
+
+Open **Account**, choose a tank to see **Vehicle**, and play a supported battle to add a point to **Trend**. Trend uses local history of your own battles; replays are not added to it. In battle, use **Tab** for the team table and hold **Alt** to see vehicle-specific numbers.
+
 
 ## What the rating covers
 
