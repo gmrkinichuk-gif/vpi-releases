@@ -4,7 +4,7 @@
 
 **Vehicle Performance Index (VPI)** показує, як ти граєш на конкретному танку порівняно з його нормою у випадкових боях WoT EU. **1.000** на шкалі означає рівень норми машини. У рейтингу акаунта й окремої машини по шість рангів, але межі між ними різні. [Приклади та шкали](https://vpi.vpi-metronom.workers.dev/#ranks).
 
-> **VPI 1.2.1 подано на перевірку до WGMods.** Підтримується World of Tanks EU 2.4.2.1 (збірка #1011). Публічне завантаження ще не відкрите. Після публікації файли й вимоги до гри будуть на сторінці [Releases](https://github.com/gmrkinichuk-gif/vpi-releases/releases).
+> **VPI 1.2.1 подано на перевірку до WGMods.** Підтримується World of Tanks EU 2.4.2.1 (збірка #1011). Перевір доступні файли на сторінці [GitHub Releases](https://github.com/gmrkinichuk-gif/vpi-releases/releases). Реліз на GitHub не означає, що WGMods уже схвалив мод.
 
 ## Встановлення
 
