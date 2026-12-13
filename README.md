@@ -4,7 +4,7 @@
 
 [Website and player lookup](https://vpi.vpi-metronom.workers.dev/) · [Українською](docs/guide.uk.md) · [Support the project](https://buymeacoffee.com/metronom) · [Report a bug](https://github.com/gmrkinichuk-gif/vpi-releases/issues)
 
-> **VPI 1.2.1 is under WGMods review.** It targets World of Tanks EU 2.4.2.1 (build #1011). Public downloads are not open yet; the [Releases page](https://github.com/gmrkinichuk-gif/vpi-releases/releases) will list the supported version and files when available.
+> **VPI 1.2.1 is under WGMods review.** It targets World of Tanks EU 2.4.2.1 (build #1011). Check [GitHub Releases](https://github.com/gmrkinichuk-gif/vpi-releases/releases) for available downloads. A GitHub release does not mean WGMods has approved the mod.
 
 ## Where you’ll see VPI
 
@@ -40,7 +40,7 @@
 
 </details>
 
-## Installation when the download opens
+## Installation
 
 Choose one method. Use [Setup](docs/install-automatic.md) for automatic updates and support for common XVM and Crosshairs configurations. Use [manual installation](docs/install-manual.md) for the stock WoT interface without the updater. Check the WoT EU build in the guide before installing.
 
