@@ -1,8 +1,8 @@
-# VPI Public 1.2.1 / stable • privacy notice, 12 December 2026
+# VPI Public 1.2.1 / stable • privacy notice, 13 December 2026
 
-This notice covers the Public Windows installer with the stable update channel.
+This notice covers the Public Windows installer with the stable update channel and the manual installation. Manual installation does not add Bootstrap, SupportHost, Helper, Updater or a Windows sign-in task.
 
-**EU data.** On clean Setup, online ratings are enabled by default. Switch them off at **VPI settings → EU data** to stop new rating requests and clear the client ratings cache. In-flight requests can complete. Your saved Off remains in place on reinstall and update. This switch does not remove local Trend history or control software updates.
+**EU data.** Online ratings are off unless you actively allow access through the Wargaming API in Setup or under VPI settings → EU data. The choice in Setup is optional. A setting from an earlier build without this consent step is not treated as consent. Switch them off at **VPI settings → EU data** to stop new rating requests and clear the client ratings cache. In-flight requests can complete. Updates retain your choice; running Setup again lets you choose explicitly. This switch does not remove local Trend history or control software updates.
 
 When running in WoT with ratings enabled, Public Core uses HTTPS at `https://vpi-ratings.duckdns.org`: GET /v1/catalog retrieves the vehicle catalogue; POST /v1/ratings supplies up to 30 visible player nicknames and available account IDs per request, including your own and players shown during loading, battle, results and contacts. Hidden identities are skipped until revealed by the game. The VPI service retrieves public Wargaming statistics using its own application ID and calculates ratings. Connection metadata such as IP addresses is visible to the network services involved. The ratings service is designed for short-lived in-memory processing, not a permanent player database. The mod caches ratings locally in memory and keeps recent results temporarily.
 
@@ -18,15 +18,15 @@ Separately, when no local update status is available, the hangar can check GitHu
 
 **Website.** The status entry uses existing results and makes no additional requests. Only clicking the link in settings or the notification opens https://vpi.vpi-metronom.workers.dev in the external browser. VPI appends no identifiers or tracking parameters. The site receives normal browser connection information.
 
-**Removal and contact.** Close the game and use Remove in the same installer. Settings and local history are retained. For questions or private requests, ask the project author Vladyslav Kinichuk (metronom_) for a private channel via [VPI Issues](https://github.com/gmrkinichuk-gif/vpi-releases/issues). Do not post IDs or logs publicly. This notice does not limit statutory rights.
+**Removal and contact.** Close the game and use Remove in the same installer. If you installed manually, remove only the two installed VPI packages instead. Settings and local history are retained. For questions or private requests, ask the project author Vladyslav Kinichuk (metronom_) for a private channel via [VPI Issues](https://github.com/gmrkinichuk-gif/vpi-releases/issues). Do not post IDs or logs publicly. This notice does not limit statutory rights.
 
 ---
 
-# VPI Public 1.2.1 / stable • повідомлення про приватність, 12 грудня 2026
+# VPI Public 1.2.1 / stable • повідомлення про приватність, 13 грудня 2026
 
-Це повідомлення стосується інсталятора Public для Windows із каналом оновлення stable.
+Це повідомлення стосується інсталятора Public для Windows із каналом оновлення stable та ручної установки. Ручна установка не додає Bootstrap, SupportHost, Helper, Updater чи завдання запуску разом із Windows.
 
-**Дані EU.** Під час чистої установки онлайн-рейтинги ввімкнено. Щоб зупинити нові запити рейтингів і очистити їх кеш у моді, виберіть **Налаштування VPI → Дані EU → Вимк.** Розпочаті запити можуть завершитися. Збережене «Вимк.» не змінюється під час перевстановлення й оновлення. Цей перемикач не стирає локальну історію «Тренду» й не керує оновленнями ПЗ.
+**Дані EU.** Онлайн-рейтинги вимкнено, доки ви не надасте дозвіл на доступ через Wargaming API в Setup або в налаштуваннях VPI → Дані EU. У Setup цей вибір необов’язковий. Налаштування з попередніх збірок без цього кроку не вважається згодою. Щоб зупинити нові запити рейтингів і очистити їх кеш у моді, виберіть **Налаштування VPI → Дані EU → Вимк.** Розпочаті запити можуть завершитися. Автооновлення зберігає ваш вибір; під час повторного запуску Setup ви можете вибрати його ще раз. Цей перемикач не стирає локальну історію «Тренду» й не керує оновленнями ПЗ.
 
 Під час роботи в грі з увімкненими рейтингами Public Core звертається через HTTPS до `https://vpi-ratings.duckdns.org`: GET /v1/catalog отримує каталог техніки, а POST /v1/ratings передає до 30 видимих ніків і доступних ID акаунтів за один запит. Це ваш акаунт і гравці, яких видно під час завантаження, у бою, результатах та контактах. Приховані дані пропускаються, доки їх не відкриє гра. Сервіс VPI отримує публічну статистику Wargaming з власним ідентифікатором застосунку й обчислює рейтинги. Мережеві служби бачать технічні відомості з’єднання, зокрема IP-адресу. Сервіс призначено для короткочасного оброблення в пам’яті, а не для постійної бази гравців. Мод тимчасово кешує рейтинги й недавні результати.
 
@@ -42,4 +42,4 @@ Separately, when no local update status is available, the hangar can check GitHu
 
 Якщо натиснути посилання у налаштуваннях чи сповіщенні, відкриється https://vpi.vpi-metronom.workers.dev у зовнішньому браузері. VPI не додає ідентифікаторів чи міток відстеження. Сайт бачить звичайні дані підключення браузера. Показ статусу не створює додаткових запитів.
 
-**Видалення і контакт.** Закрийте гру та натисніть «Видалити» в цьому ж інсталяторі. Налаштування й локальна історія збережуться. Для приватного звернення попросіть автора Vladyslav Kinichuk (metronom_) про приватний канал через [VPI Issues](https://github.com/gmrkinichuk-gif/vpi-releases/issues). Не публікуйте ID чи журнали. Це повідомлення не обмежує ваших законних прав.
+**Видалення і контакт.** Закрийте гру та натисніть «Видалити» в цьому ж інсталяторі. Якщо встановлювали вручну, видаліть лише два встановлені пакети VPI. Налаштування й локальна історія збережуться. Для приватного звернення попросіть автора Vladyslav Kinichuk (metronom_) про приватний канал через [VPI Issues](https://github.com/gmrkinichuk-gif/vpi-releases/issues). Не публікуйте ID чи журнали. Це повідомлення не обмежує ваших законних прав.
