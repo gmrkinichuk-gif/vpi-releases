@@ -17,18 +17,31 @@
 | **Settings** | Use the gear on the hangar widget to choose display surfaces, rank colours and transparency, and select **Digit slide** or **Count-up** for Alt transitions. You can turn battle animations off. The project website link is at the bottom of each VPI settings tab. |
 | **Search in WoT settings** | VPI gives the standard game settings a new look and a **Find a setting** field. Open **Esc → Settings**, type part of a setting’s name, and choose a result to open the corresponding tab. The VPI widget’s own settings are still under its gear icon. |
 
-<details>
-<summary>Screenshots (11)</summary>
+## In-game screenshots
 
-| Hangar: account | Hangar: vehicle |
+Click any screenshot to open it at full size.
+
+### Hangar
+
+| Account rating | Vehicle rating |
 | --- | --- |
-| [![Hangar: account rating](https://vpi.vpi-metronom.workers.dev/assets/rank6-account.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-account.jpg) | [![Hangar: selected vehicle](https://vpi.vpi-metronom.workers.dev/assets/rank6-vehicle.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-vehicle.jpg) |
-| **Team panels** | **Tab** |
-| [![Battle: team panels](https://vpi.vpi-metronom.workers.dev/assets/rank6-battle-panels.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-battle-panels.jpg) | [![Battle: Tab team list](https://vpi.vpi-metronom.workers.dev/assets/rank6-battle-tab.png)](https://vpi.vpi-metronom.workers.dev/assets/rank6-battle-tab.png) |
-| **Achievements** | **Contacts** |
-| [![Achievements: player rating](https://vpi.vpi-metronom.workers.dev/assets/rank6-achievements.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-achievements.jpg) | [![Contacts: rating column](https://vpi.vpi-metronom.workers.dev/assets/rank6-contacts.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-contacts.jpg) |
-| **Team results** | **VPI settings** |
-| [![Post-battle: team results](https://vpi.vpi-metronom.workers.dev/assets/results-allies.webp)](https://vpi.vpi-metronom.workers.dev/assets/results-allies.webp) | [![VPI settings](https://vpi.vpi-metronom.workers.dev/assets/rank6-settings.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-settings.jpg) |
+| [![Account rating](https://vpi.vpi-metronom.workers.dev/assets/rank6-account.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-account.jpg) | [![Vehicle rating](https://vpi.vpi-metronom.workers.dev/assets/rank6-vehicle.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-vehicle.jpg) |
+
+### In battle
+
+| Team panels | Team roster (Tab) |
+| --- | --- |
+| [![Team panels](https://vpi.vpi-metronom.workers.dev/assets/rank6-battle-panels.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-battle-panels.jpg) | [![Team roster (Tab)](https://vpi.vpi-metronom.workers.dev/assets/rank6-battle-tab.png)](https://vpi.vpi-metronom.workers.dev/assets/rank6-battle-tab.png) |
+
+### Profiles, contacts and results
+
+| Achievements profile | Contacts list |
+| --- | --- |
+| [![Achievements profile](https://vpi.vpi-metronom.workers.dev/assets/rank6-achievements.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-achievements.jpg) | [![Contacts list](https://vpi.vpi-metronom.workers.dev/assets/rank6-contacts.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-contacts.jpg) |
+
+| Post-battle team results | VPI settings |
+| --- | --- |
+| [![Post-battle team results](https://vpi.vpi-metronom.workers.dev/assets/results-allies.webp)](https://vpi.vpi-metronom.workers.dev/assets/results-allies.webp) | [![VPI settings](https://vpi.vpi-metronom.workers.dev/assets/rank6-settings.jpg)](https://vpi.vpi-metronom.workers.dev/assets/rank6-settings.jpg) |
 
 ### Standard WoT settings with search
 
@@ -37,8 +50,6 @@
 | [![WoT settings: Game](docs/images/settings-wot-game.jpg)](docs/images/settings-wot-game.jpg) | [![WoT settings: Graphics](docs/images/settings-wot-graphics.jpg)](docs/images/settings-wot-graphics.jpg) | [![WoT settings: Markers](docs/images/settings-wot-markers.jpg)](docs/images/settings-wot-markers.jpg) |
 
 [View the full website gallery](https://vpi.vpi-metronom.workers.dev/#examples).
-
-</details>
 
 ## Installation
 
