@@ -2,7 +2,7 @@
 
 **A free World of Tanks EU mod for seeing how you perform in each tank.** VPI compares your results with an EU Random Battle benchmark for the same vehicle, taking its role into account. On the displayed scale, **1.000** is the vehicle benchmark. Account and vehicle ratings have separate six-rank scales.
 
-[Website and player lookup](https://vpi.vpi-metronom.workers.dev/) · [Українською](docs/guide.uk.md) · [Support the project](https://buymeacoffee.com/metronom) · [Report a bug](https://github.com/gmrkinichuk-gif/vpi-releases/issues)
+[Website and player lookup](https://vpi.vpi-metronom.workers.dev/) · [Українською](docs/guide.uk.md) · [VPI Terms / Правила VPI](docs/vpi-terms.md) · [Support the project](https://buymeacoffee.com/metronom) · [Report a bug](https://github.com/gmrkinichuk-gif/vpi-releases/issues)
 
 > **VPI 1.2.1 is under WGMods review.** It targets World of Tanks EU 2.4.2.1 (build #1011). Check [GitHub Releases](https://github.com/gmrkinichuk-gif/vpi-releases/releases) for available downloads. A GitHub release does not mean WGMods has approved the mod.
 
