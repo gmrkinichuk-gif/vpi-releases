@@ -66,6 +66,8 @@ SELF = {'tools/check_repo.py', 'tests/test_check_repo.py'}
 # Files of a public GitHub release (tools/release_policy.py in the source repository).
 RELEASE_NAMES = ('VPI-Setup-{v}-EU-Public.exe', 'VPI-{v}-EU-Public.zip', 'vpi.index_{v}.wotmod',
                  'vpi-native-ui_{v}.wotmod')
+# The layout is fixed per tag; do not reinterpret existing multi-asset ledger entries.
+BUNDLED_RELEASES = {'1.2.4'}
 SUMS = 'SHA256SUMS.txt'
 NOTES = 'RELEASE-NOTES-UK.md'
 TAG = re.compile(r'^v(\d+\.\d+\.\d+)$')
@@ -118,7 +120,14 @@ def read_sums(text):
 
 
 def release_files(version):
+    if version in BUNDLED_RELEASES:
+        return {'VPI-{}-EU.zip'.format(version)}
     return {name.format(v=version) for name in RELEASE_NAMES}
+
+
+def ledger_files(version):
+    files = release_files(version)
+    return files if version in BUNDLED_RELEASES else files | {NOTES}
 
 
 def check_ledger_entry(findings, name, text):
@@ -127,7 +136,7 @@ def check_ledger_entry(findings, name, text):
     if sums is None:
         findings.add(name, 'is not in "<sha256>  <file>" format')
         return
-    if set(sums) != release_files(version) | {NOTES}:
+    if set(sums) != ledger_files(version):
         findings.add(name, 'must list exactly the public release files of {} (SHA256SUMS.txt of the release '
                            'folder)'.format(version))
 
@@ -193,8 +202,10 @@ def check_release(root, folder, tag, body, findings):
     ledger = read_sums(entry.read_text(encoding='ascii', errors='replace')) if entry.is_file() else None
     if ledger is None:
         findings.add(entry.relative_to(root).as_posix(), 'missing or malformed: add the ledger entry before publishing')
+    elif set(ledger) != ledger_files(version):
+        findings.add(entry.relative_to(root).as_posix(), 'contains unexpected or missing release files')
     assets = {path.name: path for path in Path(folder).iterdir() if path.is_file()}
-    allowed_assets = release_files(version) | {SUMS, NOTES}
+    allowed_assets = ledger_files(version) | {SUMS}
     for name in sorted(set(assets) - allowed_assets):
         findings.add(name, 'is not a public release file of {}'.format(tag))
     for name in sorted((release_files(version) | {SUMS}) - set(assets)):
