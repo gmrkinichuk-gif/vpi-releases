@@ -220,5 +220,32 @@ class ReleaseTests(RepoTestCase):
         self.assertFinds('must be vX.Y.Z', self.check(tag='latest'))
 
 
+class BundledReleaseTests(RepoTestCase):
+    def test_exact_pinned_bundle_and_checksums(self):
+        tag = 'v1.2.4'
+        name = 'VPI-1.2.4-EU.zip'
+        entry = sums({name: b'fixture archive'})
+        self.write('releases/{}.sha256'.format(tag), entry)
+        assets = self.temp / 'assets'
+        assets.mkdir()
+        (assets / name).write_bytes(b'fixture archive')
+        (assets / check_repo.SUMS).write_text(entry, encoding='ascii')
+        body = '<!-- vpi-release: {"build":"public","region":"EU","vpi":"1.2.4","wot":"2.4.2.1"} -->'
+
+        def verify():
+            return check_repo.run(self.repo, release_dir=assets, tag=tag, body=body)
+
+        self.assertEqual(self.findings(), [])
+        self.assertEqual(verify(), [])
+        (assets / 'VPI-Setup-1.2.4-EU.exe').write_bytes(b'extra')
+        self.assertFinds('is not a public release file', verify())
+        (assets / 'VPI-Setup-1.2.4-EU.exe').unlink()
+        (assets / name).write_bytes(b'replaced')
+        (assets / check_repo.SUMS).write_text(sums({name: b'replaced'}), encoding='ascii')
+        self.assertFinds('a changed file needs a new version', verify())
+        (assets / name).unlink()
+        self.assertFinds('is missing from the release', verify())
+
+
 if __name__ == '__main__':
     unittest.main()
