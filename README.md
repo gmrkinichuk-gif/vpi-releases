@@ -55,7 +55,7 @@ Click any screenshot to open it at full size.
 
 Choose one method. Use [Setup](docs/install-automatic.md) for automatic updates and support for common XVM and Crosshairs configurations. Use [manual installation](docs/install-manual.md) for the stock WoT interface without the updater. Check the WoT EU build in the guide before installing.
 
-Online EU ratings are off until you explicitly allow access in Setup or under VPI settings → EU data. Before installing, read the [privacy notice](PRIVACY.md) and [EU data and API access notice](docs/eu-data-consent.md). Downloading the archive does not give consent to data access.
+Online EU ratings are off until you explicitly allow access in Setup or under VPI settings → EU data. Before installing, read the [VPI Privacy Policy](docs/privacy-policy.md) and [EU data and API access notice](docs/eu-data-consent.md). Downloading the archive does not give consent to data access.
 
 Open **Account**, choose a tank to see **Vehicle**, and play a supported battle to add a point to **Trend**. Trend uses local history of your own battles; replays are not added to it. In battle, use **Tab** for the team table and hold **Alt** to see vehicle-specific numbers.
 
