@@ -17,7 +17,7 @@ Vehicle Performance Index (VPI) є неофіційною модифікаціє
 [Setup](install-automatic.md) може встановити компоненти автоматичного оновлення; їхні налаштування окремі від згоди на онлайн-рейтинги. [Ручне встановлення](install-manual.md) не додає програму автоматичного оновлення. Параметр сповіщень про нові версії можна змінити в налаштуваннях VPI.
 
 ### 5. Історія, приватність і підтримка
-Історія власних боїв у вкладці **Тренд** зберігається локально. Докладніше: [повідомлення про приватність](../PRIVACY.md) і [опис доступу до даних EU](eu-data-consent.md). Для приватного запиту попросіть автора про приватний канал через [VPI Issues](https://github.com/gmrkinichuk-gif/vpi-releases/issues). Не публікуйте там ID акаунтів або необроблені журнали.
+Історія власних боїв у вкладці **Тренд** зберігається локально. Докладніше: [політика приватності VPI](privacy-policy.md) і [опис доступу до даних EU](eu-data-consent.md). Для приватного запиту попросіть автора про приватний канал через [VPI Issues](https://github.com/gmrkinichuk-gif/vpi-releases/issues). Не публікуйте там ID акаунтів або необроблені журнали.
 
 ## English
 
@@ -34,4 +34,4 @@ This is a test feature and is not enabled in the published build or on the produ
 [Setup](install-automatic.md) can install automatic update components; update settings are independent of online rating consent. [Manual installation](install-manual.md) does not install an automatic updater. Release notifications can be changed in VPI settings.
 
 ### 5. Local history, privacy and support
-Your own battle history in **Trend** is stored locally. See the [privacy notice](../PRIVACY.md) and [EU data and API access notice](eu-data-consent.md). For privacy requests, ask the author for a private channel via [VPI Issues](https://github.com/gmrkinichuk-gif/vpi-releases/issues). Do not post account IDs or raw logs there.
+Your own battle history in **Trend** is stored locally. See the [VPI Privacy Policy](privacy-policy.md) and [EU data and API access notice](eu-data-consent.md). For privacy requests, ask the author for a private channel via [VPI Issues](https://github.com/gmrkinichuk-gif/vpi-releases/issues). Do not post account IDs or raw logs there.
