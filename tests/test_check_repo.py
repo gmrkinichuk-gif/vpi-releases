@@ -247,5 +247,30 @@ class BundledReleaseTests(RepoTestCase):
         self.assertFinds('is missing from the release', verify())
 
 
+class FeedReleaseTests(RepoTestCase):
+    def test_exact_two_zip_layout_requires_unchanged_feed(self):
+        tag = 'v1.2.6'
+        feed = 'VPI-Stable-1.2.6-Feed.zip'
+        files = {'VPI-1.2.6-EU.zip': b'manual', feed: b'signed feed'}
+        ledger = sums(files)
+        self.write('releases/{}.sha256'.format(tag), ledger)
+        assets = self.temp / 'assets'
+        assets.mkdir()
+        for name, body in files.items():
+            (assets / name).write_bytes(body)
+        (assets / check_repo.SUMS).write_text(ledger, encoding='ascii')
+        body = '<!-- vpi-release: {"build":"public","region":"EU","vpi":"1.2.6","wot":"2.4.2.2"} -->'
+
+        def verify():
+            return check_repo.run(self.repo, release_dir=assets, tag=tag, body=body)
+
+        self.assertEqual(self.findings(), [])
+        self.assertEqual(verify(), [])
+        (assets / feed).write_bytes(b'changed')
+        self.assertFinds('a changed file needs a new version', verify())
+        (assets / feed).unlink()
+        self.assertFinds(feed + ': is missing from the release', verify())
+
+
 if __name__ == '__main__':
     unittest.main()
