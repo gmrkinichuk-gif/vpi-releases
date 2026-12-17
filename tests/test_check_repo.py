@@ -272,5 +272,37 @@ class FeedReleaseTests(RepoTestCase):
         self.assertFinds(feed + ': is missing from the release', verify())
 
 
+class OptionalSetupReleaseTests(RepoTestCase):
+    def test_setup_archive_requires_its_own_pin_without_rewriting_base_sums(self):
+        tag = 'v1.2.7'
+        addon = 'VPI-1.2.7-EU-Setup.zip'
+        ledger_name = 'releases/v1.2.7-setup.sha256'
+        files = {'VPI-1.2.7-EU.zip': b'manual', 'VPI-Stable-1.2.7-Feed.zip': b'signed'}
+        original = sums(files)
+        self.write('releases/v1.2.7.sha256', original)
+        assets = self.temp / 'assets'
+        assets.mkdir()
+        for name, data in files.items():
+            (assets / name).write_bytes(data)
+        (assets / check_repo.SUMS).write_text(original, encoding='ascii')
+        body = '<!-- vpi-release: {"build":"public","region":"EU","vpi":"1.2.7","wot":"2.4.2.2"} -->'
+
+        def verify():
+            return check_repo.run(self.repo, release_dir=assets, tag=tag, body=body)
+
+        self.assertEqual(verify(), [])
+        (assets / addon).write_bytes(b'optional signed installer')
+        self.assertFinds('is not a public release file', verify())
+        self.write(ledger_name, sums({addon: b'optional signed installer'}))
+        self.assertEqual(self.findings(), [])
+        self.assertEqual(verify(), [])
+        (assets / addon).write_bytes(b'changed')
+        self.assertFinds('differs from ' + ledger_name, verify())
+        (assets / addon).unlink()
+        self.assertEqual(verify(), [])
+        (assets / check_repo.SUMS).write_text(sums(dict(files, **{addon: b'changed'})), encoding='ascii')
+        self.assertFinds('differs from v1.2.7.sha256', verify())
+
+
 if __name__ == '__main__':
     unittest.main()
