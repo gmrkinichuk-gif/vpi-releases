@@ -69,7 +69,7 @@ RELEASE_NAMES = ('VPI-Setup-{v}-EU-Public.exe', 'VPI-{v}-EU-Public.zip', 'vpi.in
                  'vpi-native-ui_{v}.wotmod')
 # The layout is fixed per tag; do not reinterpret existing multi-asset ledger entries.
 BUNDLED_RELEASES = {'1.2.4'}
-FEED_RELEASES = {'1.2.6', '1.2.7'}
+FEED_RELEASES = {'1.2.6', '1.2.7', '1.2.8'}
 OPTIONAL_SETUP_RELEASES = {'1.2.7'}
 SUMS = 'SHA256SUMS.txt'
 NOTES = 'RELEASE-NOTES-UK.md'
@@ -123,6 +123,8 @@ def read_sums(text):
 
 
 def release_files(version):
+    if version == '1.2.8':
+        return {'VPI-1.2.8-EU.zip', 'VPI-1.2.8-EU-Setup.zip', 'VPI-Stable-1.2.8-Feed.zip'}
     if version in FEED_RELEASES:
         return {'VPI-{}-EU.zip'.format(version), 'VPI-Stable-{}-Feed.zip'.format(version)}
     if version in BUNDLED_RELEASES:
