@@ -68,7 +68,7 @@ RELEASE_NAMES = ('VPI-Setup-{v}-EU-Public.exe', 'VPI-{v}-EU-Public.zip', 'vpi.in
                  'vpi-native-ui_{v}.wotmod')
 # The layout is fixed per tag; do not reinterpret existing multi-asset ledger entries.
 BUNDLED_RELEASES = {'1.2.4'}
-FEED_RELEASES = {'1.2.6'}
+FEED_RELEASES = {'1.2.6', '1.2.7'}
 SUMS = 'SHA256SUMS.txt'
 NOTES = 'RELEASE-NOTES-UK.md'
 TAG = re.compile(r'^v(\d+\.\d+\.\d+)$')
