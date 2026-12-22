@@ -6,7 +6,7 @@
 
 [Website and player lookup](https://vpi.vpi-metronom.workers.dev/) · [Українською](docs/guide.uk.md) · [VPI Terms / Правила VPI](docs/vpi-terms.md) · [Support the project](https://buymeacoffee.com/metronom) · [Report a bug](https://github.com/gmrkinichuk-gif/vpi-releases/issues)
 
-> **Current GitHub release: VPI 1.3.0 for World of Tanks EU 2.4.2.2 (build #1018).** [Download Setup with automatic updates](https://github.com/gmrkinichuk-gif/vpi-releases/releases/download/v1.3.0/VPI-1.3.0-EU-Setup.zip) · [Release notes](https://github.com/gmrkinichuk-gif/vpi-releases/releases/tag/v1.3.0) · [WGMods listing](https://wgmods.net/8356/).
+> **Current GitHub release: VPI 1.3.1 for World of Tanks EU 2.4.2.2 (build #1018).** [Download Setup with automatic updates](https://github.com/gmrkinichuk-gif/vpi-releases/releases/download/v1.3.1/VPI-1.3.1-EU-Setup.zip) · [Release notes](https://github.com/gmrkinichuk-gif/vpi-releases/releases/tag/v1.3.1) · [WGMods listing](https://wgmods.net/8356/).
 
 ## Where you’ll see VPI
 
@@ -51,11 +51,11 @@ Click any screenshot to open it at full size.
 | --- | --- | --- |
 | [![WoT settings: Game](docs/images/settings-wot-game.jpg)](docs/images/settings-wot-game.jpg) | [![WoT settings: Graphics](docs/images/settings-wot-graphics.jpg)](docs/images/settings-wot-graphics.jpg) | [![WoT settings: Markers](docs/images/settings-wot-markers.jpg)](docs/images/settings-wot-markers.jpg) |
 
-[View the full website gallery](https://vpi.vpi-metronom.workers.dev/#examples).
+[View the full website gallery](https://vpi.vpi-metronom.workers.dev/#examples) · [Explore Blyakha in 3D](https://vpi.vpi-metronom.workers.dev/blyakha).
 
 ## Installation
 
-VPI 1.3.0 is distributed through [Windows Setup](docs/install-automatic.md) with the new VPI Manager. Close WoT, extract the Setup ZIP, and read its included `PRIVACY.md` before running Setup. Existing auto-updaters can still update compatible game packages; install the new Setup to get Manager. Manual installation guides apply only to older releases. The cosmetic token wallet and platoon competitions remain disabled for public users at launch.
+VPI 1.3.1 is distributed through [Windows Setup](docs/install-automatic.md) with the new VPI Manager. Close WoT, extract the Setup ZIP, and read its included `PRIVACY.md` before running Setup. Existing auto-updaters can still update compatible game packages; install the new Setup to get Manager. Setup 1.3.1 improves Steam library discovery, supports the reviewed official XVM 14.0.0.0024 profile and refreshes an older signed update cache before installation. Manual installation guides apply only to older releases. The cosmetic token wallet and platoon competitions remain disabled for public users at launch.
 
 Online EU ratings are off until you explicitly allow access in Setup or under VPI settings → EU data. Before installing, read the [VPI Privacy Policy](docs/privacy-policy.md) and [EU data and API access notice](docs/eu-data-consent.md). Downloading the archive does not give consent to data access.
 

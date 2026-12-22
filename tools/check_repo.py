@@ -71,6 +71,8 @@ RELEASE_NAMES = ('VPI-Setup-{v}-EU-Public.exe', 'VPI-{v}-EU-Public.zip', 'vpi.in
 BUNDLED_RELEASES = {'1.2.4'}
 FEED_RELEASES = {'1.2.6', '1.2.7', '1.2.8'}
 OPTIONAL_SETUP_RELEASES = {'1.2.7'}
+# Explicitly reviewed installer-only tags, not an unrestricted new version pattern.
+SETUP_ONLY_RELEASES = {'1.3.0', '1.3.1'}
 SUMS = 'SHA256SUMS.txt'
 NOTES = 'RELEASE-NOTES-UK.md'
 TAG = re.compile(r'^v(\d+\.\d+\.\d+)$')
@@ -123,6 +125,8 @@ def read_sums(text):
 
 
 def release_files(version):
+    if version in SETUP_ONLY_RELEASES:
+        return {'VPI-{}-EU-Setup.zip'.format(version)}
     if version == '1.2.8':
         return {'VPI-1.2.8-EU.zip', 'VPI-1.2.8-EU-Setup.zip', 'VPI-Stable-1.2.8-Feed.zip'}
     if version in FEED_RELEASES:
@@ -134,7 +138,7 @@ def release_files(version):
 
 def ledger_files(version):
     files = release_files(version)
-    return files if version in BUNDLED_RELEASES | FEED_RELEASES else files | {NOTES}
+    return files if version in BUNDLED_RELEASES | FEED_RELEASES | SETUP_ONLY_RELEASES else files | {NOTES}
 
 
 def optional_setup(version):

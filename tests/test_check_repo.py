@@ -304,5 +304,29 @@ class OptionalSetupReleaseTests(RepoTestCase):
         self.assertFinds('differs from v1.2.7.sha256', verify())
 
 
+
+class SetupOnlyReleaseTests(RepoTestCase):
+    def test_exact_published_setup_and_hash_only(self):
+        for version in ('1.3.0', '1.3.1'):
+            tag = 'v' + version
+            name = 'VPI-{}-EU-Setup.zip'.format(version)
+            files = {name: b'fixture signed Setup ZIP'}
+            ledger = sums(files)
+            self.write('releases/{}.sha256'.format(tag), ledger)
+            assets = self.temp / ('assets-' + version)
+            assets.mkdir()
+            (assets / name).write_bytes(files[name])
+            (assets / check_repo.SUMS).write_text(ledger)
+            body = '<!-- vpi-release: {"build":"public","region":"EU","vpi":"%s","wot":"2.4.2.2"} -->' % version
+            def verify():
+                return check_repo.run(self.repo, release_dir=assets, tag=tag, body=body)
+            self.assertEqual(verify(), [])
+            extra = assets / 'unexpected.zip'
+            extra.write_bytes(b'extra')
+            self.assertFinds('is not a public release file', verify())
+            extra.unlink()
+            (assets / name).write_bytes(b'tampered')
+            self.assertFinds('a changed file needs a new version', verify())
+
 if __name__ == '__main__':
     unittest.main()
