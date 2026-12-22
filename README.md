@@ -6,7 +6,7 @@
 
 [Website and player lookup](https://vpi.vpi-metronom.workers.dev/) · [Українською](docs/guide.uk.md) · [VPI Terms / Правила VPI](docs/vpi-terms.md) · [Support the project](https://buymeacoffee.com/metronom) · [Report a bug](https://github.com/gmrkinichuk-gif/vpi-releases/issues)
 
-> **Current GitHub release: VPI 1.2.9 for World of Tanks EU 2.4.2.2 (build #1018).** [Download Setup with automatic updates](https://github.com/gmrkinichuk-gif/vpi-releases/releases/download/v1.2.9/VPI-1.2.9-EU-Setup.zip) · [Release notes and manual ZIP](https://github.com/gmrkinichuk-gif/vpi-releases/releases/tag/v1.2.9) · [WGMods listing](https://wgmods.net/8356/).
+> **Current GitHub release: VPI 1.3.0 for World of Tanks EU 2.4.2.2 (build #1018).** [Download Setup with automatic updates](https://github.com/gmrkinichuk-gif/vpi-releases/releases/download/v1.3.0/VPI-1.3.0-EU-Setup.zip) · [Release notes](https://github.com/gmrkinichuk-gif/vpi-releases/releases/tag/v1.3.0) · [WGMods listing](https://wgmods.net/8356/).
 
 ## Where you’ll see VPI
 
@@ -55,7 +55,7 @@ Click any screenshot to open it at full size.
 
 ## Installation
 
-Choose one method. Use [Setup](docs/install-automatic.md) for automatic updates and support for common XVM and Crosshairs configurations. Use [manual installation](docs/install-manual.md) for the stock WoT interface without the updater. Check the WoT EU build in the guide before installing.
+VPI 1.3.0 is distributed through [Windows Setup](docs/install-automatic.md) with the new VPI Manager. Close WoT, extract the Setup ZIP, and read its included `PRIVACY.md` before running Setup. Existing auto-updaters can still update compatible game packages; install the new Setup to get Manager. Manual installation guides apply only to older releases. The cosmetic token wallet and platoon competitions remain disabled for public users at launch.
 
 Online EU ratings are off until you explicitly allow access in Setup or under VPI settings → EU data. Before installing, read the [VPI Privacy Policy](docs/privacy-policy.md) and [EU data and API access notice](docs/eu-data-consent.md). Downloading the archive does not give consent to data access.
 
