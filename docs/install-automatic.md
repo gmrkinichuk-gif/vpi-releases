@@ -4,10 +4,10 @@
 
 ## Українська
 
-**VPI 1.3.1 для World of Tanks EU 2.4.2.2, збірка #1018.** Реліз 1.3.1 доступний тільки через Setup. Ручна інструкція стосується попередніх версій.
+**VPI 1.3.1 для World of Tanks EU 2.4.2.2, збірка #1018.** У спільному архіві оберіть теку `Auto-Install` для Setup та автооновлень.
 
 1. Розпакуйте архів. Закрийте WoT і дочекайтеся завершення оновлення гри у Wargaming Game Center. Сам Game Center можна залишити відкритим.
-2. Перед запуском прочитайте повідомлення `PRIVACY.md` у новому архіві Setup та [умови доступу до даних EU](eu-data-consent.md). Онлайн-рейтинги за замовчуванням вимкнені. Якщо хочете користуватися ними, надайте дозвіл у Setup перед встановленням. Без цього дозволу мод встановиться, але онлайн-рейтинг і статистика WoT EU у VPI не відображатимуться.
+2. Перед запуском прочитайте повідомлення `PRIVACY.md` у теці `Auto-Install` (або оригінальному архіві Setup) та [умови доступу до даних EU](eu-data-consent.md). Онлайн-рейтинги за замовчуванням вимкнені. Якщо хочете користуватися ними, надайте дозвіл у Setup перед встановленням. Без цього дозволу мод встановиться, але онлайн-рейтинг і статистика WoT EU у VPI не відображатимуться.
 3. Запустіть `VPI-Setup-1.3.1-EU.exe` та виберіть кореневу теку World of Tanks EU. Якщо з’явиться вибір між VPI та XVM, оберіть, чию статистику показувати там, де вони перетинаються. Перегляньте рішення для кожного виявленого конфлікту, перш ніж продовжити.
 4. Перегляньте параметри автооновлення, а також опційний ярлик VPI Manager. Після встановлення запустіть гру та перевірте віджет VPI в ангарі. Онлайн-рейтинги можна вимкнути через шестерню віджета → **Дані EU**. Автооновлення зберігає вибір. Під час повторного запуску Setup можна зробити вибір заново.
 
@@ -23,10 +23,10 @@
 
 ## English
 
-**VPI 1.3.1 for World of Tanks EU 2.4.2.2, build #1018.** Release 1.3.1 is distributed through Setup only. The manual guide applies to older releases.
+**VPI 1.3.1 for World of Tanks EU 2.4.2.2, build #1018.** In the complete archive, choose `Auto-Install` for Setup and automatic updates.
 
 1. Extract the archive. Close WoT and wait for any game patch in Wargaming Game Center to finish. Game Center itself can stay open.
-2. Before running Setup, read the `PRIVACY.md` notice included in the new Setup archive and [EU data and API access notice](eu-data-consent.md). Online ratings are off by default. To use them, explicitly allow access in Setup before installing. Without consent, the mod still installs, but online VPI ratings and WoT EU statistics are not displayed.
+2. Before running Setup, read the `PRIVACY.md` notice in `Auto-Install` (or in the original Setup archive) and [EU data and API access notice](eu-data-consent.md). Online ratings are off by default. To use them, explicitly allow access in Setup before installing. Without consent, the mod still installs, but online VPI ratings and WoT EU statistics are not displayed.
 3. Run `VPI-Setup-1.3.1-EU.exe` and select the World of Tanks EU game folder. If offered a choice between VPI and XVM, choose which statistics to show on overlapping screens. Review each detected conflict before proceeding.
 4. Review automatic update settings and the optional VPI Manager desktop shortcut. Launch the game and check the VPI widget in the hangar. To turn online ratings off, open the gear on the widget → **EU data**. Automatic updates preserve your choice. Running Setup again lets you choose anew.
 

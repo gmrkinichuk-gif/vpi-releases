@@ -31,6 +31,7 @@ ALLOWED = {
 ALLOWED_PATTERNS = (
     re.compile(r'^releases/v\d+\.\d+\.\d+\.sha256$'),          # ledger: one file per published tag
     re.compile(r'^releases/v1\.2\.7-setup\.sha256$'),           # one separately hashed optional installer
+    re.compile(r'^releases/v1\.3\.1-complete\.sha256$'),        # one separately hashed combined installer/manual archive
     re.compile(r'^docs/[a-z0-9][a-z0-9-]*(?:\.[a-z]{2})?\.md$'),    # public documentation
     re.compile(r'^docs/images/[a-z0-9][a-z0-9-]*\.(?:png|jpg|webp)$'),
 )
@@ -71,7 +72,7 @@ RELEASE_NAMES = ('VPI-Setup-{v}-EU-Public.exe', 'VPI-{v}-EU-Public.zip', 'vpi.in
 BUNDLED_RELEASES = {'1.2.4'}
 FEED_RELEASES = {'1.2.6', '1.2.7', '1.2.8'}
 OPTIONAL_SETUP_RELEASES = {'1.2.7'}
-# Explicitly reviewed installer-only tags, not an unrestricted new version pattern.
+# Explicitly reviewed base Setup ZIP tags. A reviewed supplemental archive does not rewrite the base layout.
 SETUP_ONLY_RELEASES = {'1.3.0', '1.3.1'}
 SUMS = 'SHA256SUMS.txt'
 NOTES = 'RELEASE-NOTES-UK.md'
@@ -141,20 +142,22 @@ def ledger_files(version):
     return files if version in BUNDLED_RELEASES | FEED_RELEASES | SETUP_ONLY_RELEASES else files | {NOTES}
 
 
-def optional_setup(version):
-    if version not in OPTIONAL_SETUP_RELEASES:
-        return None, None
-    return 'releases/v{}-setup.sha256'.format(version), 'VPI-{}-EU-Setup.zip'.format(version)
+def optional_archive(version):
+    if version in OPTIONAL_SETUP_RELEASES:
+        return 'releases/v{}-setup.sha256'.format(version), 'VPI-{}-EU-Setup.zip'.format(version)
+    if version == '1.3.1':
+        return 'releases/v1.3.1-complete.sha256', 'VPI-1.3.1-EU-Complete.zip'
+    return None, None
 
 
 def check_ledger_entry(findings, name, text):
-    match = re.fullmatch(r'releases/v(\d+\.\d+\.\d+)(-setup)?\.sha256', name)
+    match = re.fullmatch(r'releases/v(\d+\.\d+\.\d+)(-setup|-complete)?\.sha256', name)
     version, addon = match.groups()
     sums = read_sums(text)
     if addon:
-        allowed, filename = optional_setup(version)
+        allowed, filename = optional_archive(version)
         if name != allowed or sums is None or set(sums) != {filename}:
-            findings.add(name, 'must pin the exact optional Setup archive only')
+            findings.add(name, 'must pin the exact optional public archive only')
         return
     if sums is None:
         findings.add(name, 'is not in "<sha256>  <file>" format')
@@ -210,7 +213,7 @@ def check_history(root, base, findings):
         return
     for line in result.stdout.splitlines():
         status, _, name = line.partition('\t')
-        if status != 'A' and re.fullmatch(r'releases/v\d+\.\d+\.\d+(?:-setup)?\.sha256', name):
+        if status != 'A' and re.fullmatch(r'releases/v\d+\.\d+\.\d+(?:-setup|-complete)?\.sha256', name):
             findings.add(name, 'tag already published: its entry must not be changed or removed, use a new version')
 
 
@@ -229,12 +232,12 @@ def check_release(root, folder, tag, body, findings):
         findings.add(entry.relative_to(root).as_posix(), 'contains unexpected or missing release files')
     assets = {path.name: path for path in Path(folder).iterdir() if path.is_file()}
     allowed_assets = ledger_files(version) | {SUMS}
-    addon_name, addon_file = optional_setup(version)
+    addon_name, addon_file = optional_archive(version)
     supplemental = {}
     if addon_name and (root / addon_name).is_file():
         addon = read_sums((root / addon_name).read_text(encoding='ascii', errors='replace'))
         if addon is None or set(addon) != {addon_file}:
-            findings.add(addon_name, 'must pin the exact optional Setup archive only')
+            findings.add(addon_name, 'must pin the exact optional public archive only')
         else:
             supplemental = addon
             allowed_assets.add(addon_file)

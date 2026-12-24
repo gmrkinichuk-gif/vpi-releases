@@ -328,5 +328,57 @@ class SetupOnlyReleaseTests(RepoTestCase):
             (assets / name).write_bytes(b'tampered')
             self.assertFinds('a changed file needs a new version', verify())
 
+
+class OptionalCompleteReleaseTests(RepoTestCase):
+    def test_exact_complete_archive_requires_its_own_pin(self):
+        tag = 'v1.3.1'
+        addon = 'VPI-1.3.1-EU-Complete.zip'
+        ledger_name = 'releases/v1.3.1-complete.sha256'
+        files = {'VPI-1.3.1-EU-Setup.zip': b'original signed setup'}
+        original = sums(files)
+        self.write('releases/v1.3.1.sha256', original)
+        assets = self.temp / 'assets'
+        assets.mkdir()
+        for name, data in files.items():
+            (assets / name).write_bytes(data)
+        (assets / check_repo.SUMS).write_text(original, encoding='ascii')
+        body = '<!-- vpi-release: {"build":"public","region":"EU","vpi":"1.3.1","wot":"2.4.2.2"} -->'
+
+        def verify():
+            return check_repo.run(self.repo, release_dir=assets, tag=tag, body=body)
+
+        self.assertEqual(verify(), [])
+        (assets / addon).write_bytes(b'exact reviewed complete archive')
+        self.assertFinds('is not a public release file', verify())
+        self.write(ledger_name, sums({addon: b'exact reviewed complete archive'}))
+        self.assertEqual(self.findings(), [])
+        self.assertEqual(verify(), [])
+        (assets / 'unexpected.zip').write_bytes(b'unknown')
+        self.assertFinds('unexpected.zip: is not a public release file', verify())
+        (assets / 'unexpected.zip').unlink()
+        (assets / addon).write_bytes(b'changed')
+        self.assertFinds('differs from ' + ledger_name, verify())
+        (assets / addon).unlink()
+        self.assertEqual(verify(), [])
+        (assets / check_repo.SUMS).write_text(sums(dict(files, **{addon: b'changed'})), encoding='ascii')
+        self.assertFinds('differs from v1.3.1.sha256', verify())
+
+    def test_complete_pin_is_tag_specific(self):
+        self.write('releases/v1.3.0-complete.sha256', sums({'VPI-1.3.0-EU-Complete.zip': b'unknown'}))
+        self.assertFinds('is not allowed', self.findings())
+        (self.repo / 'releases/v1.3.0-complete.sha256').unlink()
+        self.write('releases/v1.3.1-complete.sha256', sums({'unexpected.zip': b'unknown'}))
+        self.assertFinds('must pin the exact optional public archive only', self.findings())
+
+    def test_complete_pin_is_append_only(self):
+        name = 'releases/v1.3.1-complete.sha256'
+        addon = 'VPI-1.3.1-EU-Complete.zip'
+        self.write(name, sums({addon: b'original'}))
+        self.commit('add complete pin')
+        self.assertEqual(self.findings('HEAD~1'), [])
+        self.write(name, sums({addon: b'changed'}))
+        self.commit('change complete pin')
+        self.assertFinds('tag already published', self.findings('HEAD~1'))
+
 if __name__ == '__main__':
     unittest.main()
