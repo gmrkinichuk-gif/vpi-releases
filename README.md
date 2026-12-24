@@ -6,7 +6,7 @@
 
 [Website and player lookup](https://vpi.vpi-metronom.workers.dev/) · [Українською](docs/guide.uk.md) · [VPI Terms / Правила VPI](docs/vpi-terms.md) · [Support the project](https://buymeacoffee.com/metronom) · [Report a bug](https://github.com/gmrkinichuk-gif/vpi-releases/issues)
 
-> **Current GitHub release: VPI 1.3.1 for World of Tanks EU 2.4.2.2 (build #1018).** [Download Setup with automatic updates](https://github.com/gmrkinichuk-gif/vpi-releases/releases/download/v1.3.1/VPI-1.3.1-EU-Setup.zip) · [Release notes](https://github.com/gmrkinichuk-gif/vpi-releases/releases/tag/v1.3.1) · [WGMods listing](https://wgmods.net/8356/).
+> **Current GitHub release: VPI 1.3.1 for World of Tanks EU 2.4.2.2 (build #1018).** [Download VPI (manual or automatic)](https://github.com/gmrkinichuk-gif/vpi-releases/releases/download/v1.3.1/VPI-1.3.1-EU-Complete.zip) · [Release notes](https://github.com/gmrkinichuk-gif/vpi-releases/releases/tag/v1.3.1) · [WGMods listing](https://wgmods.net/8356/).
 
 ## Where you’ll see VPI
 
@@ -55,7 +55,12 @@ Click any screenshot to open it at full size.
 
 ## Installation
 
-VPI 1.3.1 is distributed through [Windows Setup](docs/install-automatic.md) with the new VPI Manager. Close WoT, extract the Setup ZIP, and read its included `PRIVACY.md` before running Setup. Existing auto-updaters can still update compatible game packages; install the new Setup to get Manager. Setup 1.3.1 improves Steam library discovery, supports the reviewed official XVM 14.0.0.0024 profile and refreshes an older signed update cache before installation. Manual installation guides apply only to older releases. The cosmetic token wallet and platoon competitions remain disabled for public users at launch.
+The complete VPI 1.3.1 archive offers two installation methods. Close WoT, extract the ZIP, and choose one:
+
+- **Auto-Install:** read `PRIVACY.md` and run [Windows Setup](docs/install-automatic.md) with the new VPI Manager. Automatic updates work if enabled.
+- **Manual-Install:** choose Standard or Crosshairs and follow the [manual installation guide](docs/install-manual.md). Copy the provided `mods` folder into the game directory; no EXE or automatic updater is required. Do not mix the two UI variants or installation methods.
+
+The original Setup ZIP remains available for existing direct links. Existing auto-updaters can still update compatible game packages; install the new Setup to get Manager. Setup 1.3.1 improves Steam library discovery, supports the reviewed official XVM 14.0.0.0024 profile and refreshes an older signed update cache before installation. The cosmetic token wallet and platoon competitions remain disabled for public users at launch.
 
 Online EU ratings are off until you explicitly allow access in Setup or under VPI settings → EU data. Before installing, read the [VPI Privacy Policy](docs/privacy-policy.md) and [EU data and API access notice](docs/eu-data-consent.md). Downloading the archive does not give consent to data access.
 
@@ -75,7 +80,7 @@ Wargaming is the source of the official World of Tanks EU player statistics supp
 
 ## Downloads, support and licence
 
-- Use the exact files and game version listed for a release. To check a downloaded installer on Windows, run `certutil -hashfile "<file>" SHA256` and compare it with the release’s `SHA256SUMS.txt`. Published manifests are recorded in [`releases/`](releases/README.md).
+- Use the exact files and game version listed for a release. To check a downloaded installer on Windows, run `certutil -hashfile "<file>" SHA256` and compare it with the release’s `SHA256SUMS.txt`. The complete ZIP is pinned separately in [v1.3.1-complete.sha256](releases/v1.3.1-complete.sha256). Published manifests are recorded in [`releases/`](releases/README.md).
 - For a [bug report](https://github.com/gmrkinichuk-gif/vpi-releases/issues/new), include the VPI build, WoT EU version, what you expected, steps to reproduce, and any relevant mods. Remove player names, account IDs, tokens and other personal data from logs and screenshots before attaching them.
 - Supporting development and hosting is optional: [Buy Me a Coffee](https://buymeacoffee.com/metronom). VPI is free for personal, non-commercial use under its licence.
 - Thanks to [WoTInspector](https://wotinspector.com/) for aggregate vehicle data and [WotStat](https://wotstat.info/) for battle-level research and validation data. No raw research datasets are distributed here.
